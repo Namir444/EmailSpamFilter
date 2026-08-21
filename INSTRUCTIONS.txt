@@ -1,0 +1,83 @@
+========================================================================
+             INTERNSHIP PROJECT: AI EMAIL SPAM DETECTOR
+========================================================================
+
+1. PROJECT OVERVIEW
+-------------------
+This project demonstrates a Machine Learning (ML) approach to identifying 
+junk emails. Unlike a simple text classifier, this "Detector" looks at 
+the Sender, Subject Line, and Message Body to make a decision.
+
+2. LOGIC FLOW (How the AI "Thinks")
+-----------------------------------
+[ START ]
+    |
+    v
+[ PRE-PROCESSING ]  --> Removes symbols, converts to lowercase, 
+    |                   and removes "Stop Words" (the, is, and).
+    v
+[ TRAINING PHASE ]  --> AI reads sample emails dynamically from data/training_dataset.csv.
+    |                   It maps keywords to "Spam" or "Legitimate" buckets.
+    v
+[ DETECTION PHASE ] --> When you input a new email, the AI calculates:
+    |                   "Probability = (Frequency in Spam) / (Total Words)".
+    v
+[ VERDICT ]         --> If Spam Score > Ham Score, the email is flagged.
+    |
+[ END ]
+
+3. HOW TO EXECUTE (Step-by-Step)
+---------------------------------
+Step 1: Open Eclipse IDE
+   - File -> Open Projects from File System...
+   - Select the 'EmailSpamDetector' folder.
+
+Step 2: Run the Main Application
+   - Right-click on 'src/spamfilter/Main.java'.
+   - Select 'Run As' -> 'Java Application'.
+
+Step 3: Train the Brain (Crucial!)
+   - Once the GUI window opens, click the button: "1. Initial Training".
+   - You will see the status change to "Model Trained & Ready".
+   - Behind the scenes: The AI just read all the examples from data/training_dataset.csv.
+
+Step 4: Detect an Email (Testing)
+   - FILL INPUTS:
+     * Sender: Type any email address (e.g., promo@mall.com).
+     * Subject: Type a headline (e.g., "GET 90% OFF NOW!!").
+     * Body: Type the message content.
+   - CLICK DETECT: Press "2. Detect Spam".
+   - READ OUTPUT:
+     * Verdict: Tells you if it's SPAM or LEGITIMATE.
+     * Probability: Shows the mathematical confidence (e.g., 99.46%).
+     * Reasoning: Explains why the AI reached that conclusion.
+
+4. WHERE TO SEE THE RESULTS?
+----------------------------
+As this is a Machine Learning project, results are shown in two places:
+
+1. THE GUI WINDOW (Visual Output):
+   - Best for showing the interactive "Detect" feature to examiners.
+   - Shows the final Verdict (Spam or Legitimate) and reasoning.
+
+2. THE ECLIPSE CONSOLE (Detailed Math Output):
+   - Look at the "Console" tab at the bottom of Eclipse.
+   - TRAINING RESULTS: Shows how many emails were read and how many words were learned.
+   - AUTOMATED TEST RESULTS: Shows the accuracy percentage (e.g., 100%) against 4 hidden test cases.
+   - DETAILED PROBABILITIES: Shows the exact % math for every email you detect.
+
+
+6. SUMMARY OF INPUTS & OUTPUTS
+-----------------------------------
+- Naive Bayes Algorithm: It uses Bayes' Theorem to find the probability 
+  of a category based on the words present in the email.
+- Laplace Smoothing: We add +1 to every word count. This prevents 
+  the AI from "breaking" (multiplying by zero) if it sees a brand new word.
+- Log-Probabilities: We add logs instead of multiplying decimals. This 
+  ensures the computer can handle the math without rounding to zero.
+- Email Object: We use a custom object to simulate a real email, 
+  combining the Subject and Body for a more accurate detection.
+
+========================================================================
+Developed for College Internship Demo - Pure Java Implementation
+========================================================================
